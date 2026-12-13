@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# Environments & Local Tools
+.venv/
+venv/
+.env
+.env.*
+
+# Local Research Workspaces & Private Literature (Never Commit)
+papers/
+downloads/
+research_innovation/
+local_library/
+library_index.json
+*.pdf
+*.bib
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.tmp
