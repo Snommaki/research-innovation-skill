@@ -2,58 +2,88 @@
 
 **English** | [简体中文](README_zh.md)
 
-> **Stop letting AI hallucinate shallow paper ideas.** A local-first, evidence-grounded AgentSkill for building incremental literature matrices, mining 6-dimension research gaps, enforcing hard scientific gates, and red-teaming proposals before writing code or running experiments.
+**A local-first research workflow and pre-experiment audit AgentSkill for Antigravity, Claude Code, Codex, and Cursor.**  
+It helps researchers move systematically from local literature and read-only datasets to incremental knowledge matrices, falsifiable research questions, and reviewer-hardened study plans—keeping the researcher in full control while preventing fabricated citations, hidden data leakage, and shallow "AI + X" ideas.
 
+[![CI](https://github.com/Snommaki/research-innovation-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/Snommaki/research-innovation-skill/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+ Stdlib](https://img.shields.io/badge/Python-3.10%2B%20Stdlib-3776AB.svg)](https://www.python.org/)
-[![AgentSkills Compatible](https://img.shields.io/badge/Spec-AgentSkills%20Open-10B981.svg)](skills/research-innovation/SKILL.md)
-[![Agents](https://img.shields.io/badge/Works%20With-Antigravity%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20Cursor-6366F1.svg)](#installation)
+[![AgentSkills Open Spec](https://img.shields.io/badge/Spec-AgentSkills%20Open-10B981.svg)](skills/research-innovation/SKILL.md)
 
 ---
 
-## Why This Exists: Naive Prompting vs. `research-innovation`
+## What Makes It Different (Beyond Plain Prompting)
 
-| Failure Mode in Everyday AI Brainstorming | How `research-innovation` Enforces Rigor |
+Most LLM research prompts stop at brainstorming text. `research-innovation` treats literature synthesis and ideation as an **auditable, stateful engineering pipeline**:
+
+1. **Executable Local Tooling, Not Just Prompts**: Pure Python 3.10+ standard-library scripts validate `%PDF-` headers (blocking HTML paywalls), deduplicate via SHA-256, sync BibTeX / Zotero / JSON / local folders incrementally, preserve user-defined CSV columns, and strip host absolute paths (`C:\...`, `/Users/...`, `file://`) by default so private filenames never leak.
+2. **Evidence & Reading-Depth Discipline**: Separates every claim into `[Fact]`, `[Inference]`, or `[Hypothesis]` and tracks honest verification depth (`L0` abstract/metadata → `L1` targeted sections → `L2` full paper body → `L3` code/data reproduced).
+3. **Structured Pre-Experiment Audits**: Before writing multi-week training pipelines or starting lab work, candidates must pass a **4-tuple prior-art check**, **3 Hard Scientific Gates** (Identifiability, Causality/Leakage, Strong Same-Input Baselines), an **8-dimension rubric**, and a **5-axis Reviewer #2 stress test**.
+4. **Session & Multi-Agent Continuity**: Persists workspace state in [`STATUS.md`](skills/research-innovation/templates/STATUS.md) and separates literature libraries from isolated analysis folders—making multi-day research seamless across Antigravity, Claude Code, Codex, and Cursor.
+
+---
+
+## Plain LLM Chat vs. `research-innovation`
+
+| Common Failure Mode in AI Ideation | How `research-innovation` Addresses It |
 | :--- | :--- |
-| **Hallucinated papers & paywall guessing** | Separates `[Fact]` / `[Inference]` / `[Hypothesis]`; enforces honest reading depth **`L0`–`L3`**; rejects HTML paywall pages with `%PDF-` + byte checks. |
-| **Repeating generic "AI + X" buzzwords** | Requires a **4-tuple decomposition** + **Anti-Buzzword check** (*"if we strip the neural module under identical features/splits, does the gain survive?"*). |
-| **Data leakage & unfair baselines** | Enforces **3 Hard Scientific Gates**: Identifiability, Strict Temporal/Group Causality (assay delays, no `bfill`/future quantiles), and Strong Same-Input Baselines. |
-| **Overclaiming correlations as field causality** | Separates observational sensitivity (with `k`-NN support density checks) from active treatment claims via domain checklists (`domain-packs/`). |
-| **Context forgotten across long sessions** | Persists structured state in **`STATUS.md`** and incrementally syncs **`matrix_index.csv`** without losing curated annotations or downgrading `L2`/`L3` depth. |
+| **Hallucinated papers or guessing behind paywalls** | Enforces `[Fact]` / `[Inference]` / `[Hypothesis]` separation, `L0–L3` depth tracking, and `%PDF-` magic-header validation. |
+| **Generic "AI + X" buzzword stacking** | Requires a **4-tuple decomposition** + **Anti-Buzzword check** (verifying whether a tuned simple baseline on the same causal inputs already achieves the gain). |
+| **Hidden future leakage & unfair benchmarks** | Enforces **3 Hard Scientific Gates**: identifiability separation, strict temporal/grouped causality (assay delays, no `bfill` or test-period thresholds), and aligned same-input baselines. |
+| **Overclaiming correlations as causal effects** | Uses modular checklists ([`domain-packs/`](skills/research-innovation/domain-packs/README.md)) to separate empirical sensitivity (`k`-NN support checks) from field causal claims. |
+| **Losing curated notes across sessions** | Maintains [`STATUS.md`](skills/research-innovation/templates/STATUS.md) handoffs and incrementally syncs `matrix_index.csv` while preserving curated columns, custom user columns, and verified `L2`/`L3` depth. |
 
 ---
 
-## 5-Stage End-to-End Architecture
+## Clear 5-Stage End-to-End Workflow
+
+Each stage reads explicit inputs, enforces clear verification rules, and writes structured artifacts into an isolated workspace (`research_innovation/`) without modifying your original papers or datasets:
 
 ```mermaid
-flowchart LR
-    S0["Stage 0: Local-First Ingestion<br/>(PDF Check + SHA-256 + DOI/BibTeX)"] --> S1["Stage 1: Incremental Matrix<br/>(Preserve Curated Cols & Depth L0-L3)"]
-    S1 --> S2["Stage 2: 5-Path Gap Mining<br/>(6D Gaps, Problem, Transfer, EDA, Leaps)"]
-    S2 --> S3["Stage 3: Hard Audits & Red-Team<br/>(Prior Art + 3 Gates + 8D Score + Reviewer #2)"]
-    S3 --> S4["Stage 4: MVP & Cross-Agent Handoff<br/>(Falsifiable Ablations + STATUS.md)"]
-    S4 -. "New Papers / Results" .-> S1
+flowchart TD
+    S0["Stage 0 · Profile & Local Ingestion (profile.md + ingest_paper.py)"]
+    S1["Stage 1 · Incremental Knowledge Matrix (sync_matrix_delta.py -> matrix_index.csv)"]
+    S2["Stage 2 · 5-Path Discovery (6D Gaps, Problem-Driven, Transfer, Read-Only EDA, Leaps)"]
+    S3["Stage 3 · Audits & Red-Teaming (4-Tuple Prior Art -> 3 Hard Gates -> 8D Score -> Reviewer #2)"]
+    S4["Stage 4 · MVP Plan & Cross-Session Handoff (Protocols + STATUS.md)"]
+    H(["Researcher Decision & Next Cycle"])
+
+    S0 --> S1 --> S2 --> S3 --> S4 --> H
+    H -. "New papers, ablations, or negative results" .-> S1
 ```
+
+### Stage-by-Stage Inputs, Actions & Deliverables
+
+| Stage | Inputs | Core Workflow & Guardrails | Saved Artifacts (`research_innovation/`) |
+| :--- | :--- | :--- | :--- |
+| **Stage 0: Setup & Ingestion** | Local PDFs, DOIs, or existing library folder | Bind scope, compute/lab constraints, and known prior art; validate `%PDF-` headers and SHA-256 deduplication without altering raw folders. | `01_research_profile/profile.md`, clean `library_index.json` |
+| **Stage 1: Incremental Matrix** | `library_index.json`, `.bib`, Zotero `.csv`, or PDF folder | Merge entries incrementally into CSV; retain curated columns, custom user columns, and `L0–L3` depth; map clusters & recent limitations. | `02_knowledge_matrix/matrix_index.csv`, `delta_sync_log.md`, `knowledge_graph_and_matrix.md` |
+| **Stage 2: Multi-Path Ideation** | Synced matrix + read-only raw datasets | Combine 5 complementary lenses: **6D Gap Analysis**, **Problem-Driven Mechanics**, **Cross-Disciplinary Transfer**, **Read-Only EDA**, and **7 Design Leaps**. | `03_gaps_and_mining/*.md`, `04_ideas_and_novelty/IDEA-xx.md` |
+| **Stage 3: Hard Audits & Red-Team** | Candidate `IDEA-xx` cards + prior art | Run 4-tuple prior-art claim boundary audit (`Must Disclaim` vs. `Delta`), **3 Hard Scientific Gates**, optional `domain-packs/`, **8D scoring**, portfolio de-confliction, and **Reviewer #2** stress testing. | `prior_art_audit.md`, `reviewer2_attack.md`, `05_evaluation_and_proposals/portfolio_roadmap.md` |
+| **Stage 4: MVP & Handoff** | Approved Top 1–2 ideas | Specify exact independent/dependent/control variables, strong same-input baselines, falsifiable MVP checklist, and sync `STATUS.md` for seamless handoff. | `06_eda_and_pre_experiments/`, updated `STATUS.md` |
 
 ---
 
-## Key Features
+## How You Actually Use It in Chat
 
-- **Zero-Dependency Local Literature Tooling (Pure Python 3.10+ Stdlib)**:
-  - [`ingest_paper.py`](skills/research-innovation/scripts/ingest_paper.py): Validates `%PDF-` magic headers, deduplicates via SHA-256, attaches local PDFs in-place to metadata-only entries, and optionally fetches public Crossref DOI metadata.
-  - [`sync_matrix_delta.py`](skills/research-innovation/scripts/sync_matrix_delta.py): Incrementally syncs **JSON indexes, BibTeX `.bib`, Zotero CSV exports, or raw PDF/Markdown folders** into `matrix_index.csv` while preserving curated & custom user CSV columns, stripping host absolute attachment paths by default (`--keep-abs-paths` opt-in), and keeping distinct DOIs separate even when titles collide.
-- **Three Universal Hard Scientific Gates** ([`scientific-gates-and-portfolio.md`](skills/research-innovation/references/scientific-gates-and-portfolio.md)):
-  - **Gate A**: Parameter Identifiability & Model Discrepancy Isolation
-  - **Gate B**: Strict Temporal/Group Causality, Delay Modeling & Binary Event Partition Integrity
-  - **Gate C**: Structural Gain Over Tuned Simple / Autoregressive Baselines
+1. **Initialize & Build Your Literature Matrix (Stage 0–1)**:
+   > *"Use `research-innovation` skill. Scan my local `refs.bib` and `./papers` folder (read-only), build `research_innovation/02_knowledge_matrix/matrix_index.csv`, and summarize the top open limitations across the verified papers."*
+2. **Mine & Stress-Test an Idea Before Coding (Stage 2–3)**:
+   > *"Run Path D read-only EDA on `./data/benchmark.csv`, propose 3 candidate RQs, pass them through the 3 Hard Scientific Gates (`empirical-ml` pack), and write a Reviewer #2 stress-test table before we train anything."*
+3. **Resume Across Sessions or Agents (Stage 4 Loop)**:
+   > *"Read `research_innovation/STATUS.md` and `reviewer2_attack_IDEA01.md`, execute the Target-Only baseline ablation, and update `STATUS.md` when finished."*
+
+---
+
+## Modular Extensions & Templates
+
+- **Three Universal Hard Scientific Gates** ([`scientific-gates-and-portfolio.md`](skills/research-innovation/references/scientific-gates-and-portfolio.md)): Parameter Identifiability, Temporal/Group Leakage Prevention, and Fair Baseline Comparison—plus multi-paper/thesis portfolio de-confliction.
 - **Pluggable Discipline Checklists (`domain-packs/`)**: Ready-to-use packs for [`ai4science`](skills/research-innovation/domain-packs/ai4science.md), [`empirical-ml`](skills/research-innovation/domain-packs/empirical-ml.md), and [`systems-and-engineering`](skills/research-innovation/domain-packs/systems-and-engineering.md).
-- **Adversarial Reviewer #2 Red-Teaming** ([`reviewer2_attack.md`](skills/research-innovation/templates/reviewer2_attack.md)): Forces concrete ruthless ablations, mutation unit tests, and honest failure boundaries *before* running multi-week experiments.
-- **Multi-Paper Portfolio De-Confliction**: Prevents accidental self-overlap or premature feature leaks across Paper 1 → Paper 2 → Thesis chapters.
+- **Zero-Coupling Companion Support**: Works cleanly standalone; optionally coordinates with web search, Socratic clarification tools, or plotting utilities if present in your host environment.
 
 ---
 
 ## Installation
-
-Choose the option that matches your coding agent:
 
 ### Option A: `npx skills` (Recommended for AgentSkills-compatible hosts)
 ```bash
@@ -68,16 +98,16 @@ git clone https://github.com/Snommaki/research-innovation-skill.git
 - **Antigravity**: `~/.gemini/config/skills/research-innovation` (or `~/.agents/skills/research-innovation`)
 - **Claude Code**: `~/.claude/skills/research-innovation`
 - **Codex**: `~/.codex/skills/research-innovation`
-- **Project-local**: copy into `<your-project>/.agents/skills/research-innovation`
+- **Project-local**: `<your-project>/.agents/skills/research-innovation`
 
-> In chat, trigger with `"use research-innovation skill"` or `"使用科研创新点skill"`.
+> In chat, activate with `"use research-innovation skill"` or `"使用科研创新点skill"`.
 
 ---
 
-## CLI Scripts Quickstart (No Third-Party Packages Required)
+## CLI Scripts Quickstart (Zero Third-Party Dependencies)
 
 ```bash
-# 1. Sync a BibTeX or Zotero export (or PDF folder) into an incremental matrix
+# 1. Sync BibTeX, Zotero CSV, JSON index, or PDF directory into an incremental matrix
 python skills/research-innovation/scripts/sync_matrix_delta.py \
   --bibtex path/to/refs.bib \
   --matrix ./research_innovation/02_knowledge_matrix/matrix_index.csv \
@@ -91,22 +121,24 @@ python skills/research-innovation/scripts/ingest_paper.py \
   --category "forecasting" \
   --matrix ./research_innovation/02_knowledge_matrix/matrix_index.csv
 
-# 3. Auto-attach all newly downloaded PDFs in a folder & refresh the matrix
+# 3. Auto-attach newly downloaded PDFs in a folder & refresh the matrix
 python skills/research-innovation/scripts/ingest_paper.py \
   --library-dir ./papers \
   --attach-dir ./downloads \
   --matrix ./research_innovation/02_knowledge_matrix/matrix_index.csv
 ```
 
+*Note: Local research folders (`papers/`, `downloads/`, `research_innovation/`) and raw `.pdf`/`.bib` files are pre-ignored in `.gitignore`, and attachment paths are stripped to basenames by default (`--keep-abs-paths` to opt out).*
+
 ---
 
-## Concrete Demo Output (`examples/demo_workspace/`)
+## Synthetic Demo Output (`examples/demo_workspace/`)
 
-Browse a complete, sanitized synthetic demo workflow on **Battery SoH Forecasting under Delayed Checkups** to inspect the exact artifacts the skill generates:
-- Workspace handoff state: [`examples/demo_workspace/STATUS.md`](examples/demo_workspace/STATUS.md)
+Inspect a complete, sanitized synthetic demo workflow (**Battery SoH Forecasting under Delayed Checkups**) to see exact file outputs:
+- Cross-session state: [`examples/demo_workspace/STATUS.md`](examples/demo_workspace/STATUS.md)
 - Incremental knowledge matrix: [`examples/demo_workspace/02_knowledge_matrix/matrix_index.csv`](examples/demo_workspace/02_knowledge_matrix/matrix_index.csv)
 - Structured idea card: [`examples/demo_workspace/04_ideas_and_novelty/IDEA-01_causal_physics_battery_soh.md`](examples/demo_workspace/04_ideas_and_novelty/IDEA-01_causal_physics_battery_soh.md)
-- Reviewer #2 attack matrix: [`examples/demo_workspace/04_ideas_and_novelty/reviewer2_attack_IDEA01.md`](examples/demo_workspace/04_ideas_and_novelty/reviewer2_attack_IDEA01.md)
+- Reviewer #2 stress test: [`examples/demo_workspace/04_ideas_and_novelty/reviewer2_attack_IDEA01.md`](examples/demo_workspace/04_ideas_and_novelty/reviewer2_attack_IDEA01.md)
 
 ---
 
@@ -120,4 +152,4 @@ python -m unittest discover -s tests -v
 
 ## Contributing & License
 
-Pull requests adding new **`domain-packs/`** (e.g., biomedical, economics, robotics, materials), bibliography adapters, or sanitized demos are welcome—see [CONTRIBUTING.md](CONTRIBUTING.md). Released under the [MIT License](LICENSE).
+Contributions adding new **`domain-packs/`** (biomedical, economics, robotics, materials, etc.), library adapters, or sanitized demos are welcome—see [CONTRIBUTING.md](CONTRIBUTING.md). Released under the [MIT License](LICENSE).
