@@ -78,7 +78,7 @@ flowchart TD
 ## 可扩展模块与独立性设计
 
 - **三道通用硬科学闸门**（[`scientific-gates-and-portfolio.md`](skills/research-innovation/references/scientific-gates-and-portfolio.md)）：参数可辨识性与失配剥离、严格时间/分组防泄漏与延迟校准、同输入强简单基线对比；附多篇论文/学位论文防撞车规划表。
-- **可插拔学科扩展包（`domain-packs/`）**：首批包含 [`ai4science`](skills/research-innovation/domain-packs/ai4science.md)、[`empirical-ml`](skills/research-innovation/domain-packs/empirical-ml.md) 与 [`systems-and-engineering`](skills/research-innovation/domain-packs/systems-and-engineering.md)。
+- **可插拔学科扩展包（`domain-packs/`）**：首批包含 [`ai4science`](skills/research-innovation/domain-packs/ai4science.md)、[`empirical-ml`](skills/research-innovation/domain-packs/empirical-ml.md)、[`systems-and-engineering`](skills/research-innovation/domain-packs/systems-and-engineering.md) 与 [`environmental-and-bioprocess`](skills/research-innovation/domain-packs/environmental-and-bioprocess.md)。
 - **无第三方技能强依赖**：可独立完整运行；如宿主已安装文献搜索或矢量科研绘图等工具，可按需自动配合。
 
 ---

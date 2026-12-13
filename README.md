@@ -78,7 +78,7 @@ flowchart TD
 ## Modular Extensions & Templates
 
 - **Three Universal Hard Scientific Gates** ([`scientific-gates-and-portfolio.md`](skills/research-innovation/references/scientific-gates-and-portfolio.md)): Parameter Identifiability, Temporal/Group Leakage Prevention, and Fair Baseline Comparison—plus multi-paper/thesis portfolio de-confliction.
-- **Pluggable Discipline Checklists (`domain-packs/`)**: Ready-to-use packs for [`ai4science`](skills/research-innovation/domain-packs/ai4science.md), [`empirical-ml`](skills/research-innovation/domain-packs/empirical-ml.md), and [`systems-and-engineering`](skills/research-innovation/domain-packs/systems-and-engineering.md).
+- **Pluggable Discipline Checklists (`domain-packs/`)**: Ready-to-use packs for [`ai4science`](skills/research-innovation/domain-packs/ai4science.md), [`empirical-ml`](skills/research-innovation/domain-packs/empirical-ml.md), [`systems-and-engineering`](skills/research-innovation/domain-packs/systems-and-engineering.md), and [`environmental-and-bioprocess`](skills/research-innovation/domain-packs/environmental-and-bioprocess.md).
 - **Zero-Coupling Companion Support**: Works cleanly standalone; optionally coordinates with web search, Socratic clarification tools, or plotting utilities if present in your host environment.
 
 ---

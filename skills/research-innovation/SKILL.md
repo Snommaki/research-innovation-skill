@@ -72,7 +72,7 @@ Record each candidate candidate idea using [`templates/idea_card.md`](templates/
    - **Gate A**: Parameter Identifiability & Model Discrepancy Isolation
    - **Gate B**: Strict Temporal/Group Causality & Leakage Prevention
    - **Gate C**: Inductive Bias / Methodological Gain vs. Strong Baselines
-   - Optionally load a discipline-specific pack from [`domain-packs/`](domain-packs/README.md) (`ai4science.md`, `empirical-ml.md`, or `systems-and-engineering.md`).
+   - Optionally load a discipline-specific pack from [`domain-packs/`](domain-packs/README.md) (`ai4science.md`, `empirical-ml.md`, `systems-and-engineering.md`, or `environmental-and-bioprocess.md`).
    - If planning multiple papers or a thesis, isolate per-paper research questions and data/scope boundaries in [`templates/portfolio_roadmap.md`](templates/portfolio_roadmap.md).
 3. **Reviewer #2 Red-Team Stress Test**: Challenge Top 1–2 candidate ideas across 5 adversarial review dimensions using [`templates/reviewer2_attack.md`](templates/reviewer2_attack.md) and define mandatory ruthless ablations before committing resources. Present trade-offs to the researcher for final go/no-go decision.
 
